@@ -1,0 +1,15 @@
+{
+  "dockTitle": "Quick Access",
+  "pin": "Add to Quick Access",
+  "unpin": "Remove from Quick Access",
+  "pinned": "Added to Quick Access",
+  "unpinned": "Removed from Quick Access",
+  "empty": "No pinned documents",
+  "emptyHint": "Open a document and click the ⚡ button in the breadcrumb",
+  "openFailed": "Failed to open. The document may have been deleted.",
+  "remove": "Remove",
+  "moveUp": "Move up",
+  "moveDown": "Move down",
+  "refresh": "Refresh",
+  "topBarTitle": "Quick Access"
+}

@@ -1,0 +1,26 @@
+{
+  "name": "siyuan-plugin-quick-access",
+  "author": "Summer-Stark",
+  "url": "https://github.com/Summer-Stark/siyuan-plugin-quick-access",
+  "version": "0.1.1",
+  "minAppVersion": "3.0.0",
+  "backends": ["all"],
+  "frontends": ["desktop", "desktop-window", "browser-desktop", "mobile", "browser-mobile"],
+  "disabledInPublish": true,
+  "displayName": {
+    "default": "Quick Access",
+    "zh_CN": "快捷访问"
+  },
+  "description": {
+    "default": "Pin documents for one-click access from a left sidebar dock, similar to FlowUs quick access.",
+    "zh_CN": "把常用页面加入快捷访问，在左侧栏一键打开，类似 FlowUs 快速访问。"
+  },
+  "readme": {
+    "default": "README.md",
+    "zh_CN": "README_zh_CN.md"
+  },
+  "funding": {
+    "custom": []
+  },
+  "keywords": ["quick access", "bookmark", "快捷访问", "收藏", "导航"]
+}

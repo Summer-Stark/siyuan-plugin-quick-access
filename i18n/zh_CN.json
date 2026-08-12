@@ -1,0 +1,15 @@
+{
+  "dockTitle": "快捷访问",
+  "pin": "加入快捷访问",
+  "unpin": "移出快捷访问",
+  "pinned": "已加入快捷访问",
+  "unpinned": "已移出快捷访问",
+  "empty": "暂无快捷访问页面",
+  "emptyHint": "打开任意文档，点击面包屑右侧 ⚡ 按钮即可加入",
+  "openFailed": "打开失败，文档可能已被删除",
+  "remove": "移除",
+  "moveUp": "上移",
+  "moveDown": "下移",
+  "refresh": "刷新列表",
+  "topBarTitle": "快捷访问"
+}

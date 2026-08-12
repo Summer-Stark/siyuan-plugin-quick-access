@@ -1,0 +1,285 @@
+/* ===== 页面 ⚡ 按钮（贴近 FlowUs 圆形工具按钮） ===== */
+.sqa-pin-btn {
+    --sqa-pin-size: 28px;
+    width: var(--sqa-pin-size);
+    height: var(--sqa-pin-size);
+    margin: 0 2px 0 6px;
+    padding: 0;
+    border: 1px solid var(--b3-border-color);
+    border-radius: 50%;
+    background: var(--b3-theme-background);
+    color: var(--b3-theme-on-surface);
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    opacity: 0.72;
+    transition: color .15s ease, background-color .15s ease, border-color .15s ease, opacity .15s ease, box-shadow .15s ease, transform .15s ease;
+}
+
+.sqa-pin-btn:hover {
+    opacity: 1;
+    color: var(--b3-theme-primary);
+    border-color: color-mix(in srgb, var(--b3-theme-primary) 45%, var(--b3-border-color));
+    background: color-mix(in srgb, var(--b3-theme-primary) 8%, var(--b3-theme-background));
+}
+
+.sqa-pin-btn.is-active {
+    opacity: 1;
+    color: #f5a524;
+    border-color: color-mix(in srgb, #f5a524 55%, var(--b3-border-color));
+    background: color-mix(in srgb, #f5a524 14%, var(--b3-theme-background));
+    box-shadow: 0 0 0 2px color-mix(in srgb, #f5a524 18%, transparent);
+}
+
+.sqa-pin-btn.is-active:hover {
+    transform: scale(1.04);
+}
+
+.sqa-pin-btn svg {
+    width: 14px;
+    height: 14px;
+}
+
+/* ===== 左侧 Dock ===== */
+.sqa-dock {
+    --sqa-pad-x: 10px;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    padding: 10px 0 12px;
+    box-sizing: border-box;
+    overflow: hidden;
+    background: transparent;
+}
+
+.sqa-dock__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 2px var(--sqa-pad-x) 8px;
+    min-height: 28px;
+}
+
+.sqa-dock__header-title {
+    color: var(--b3-theme-on-surface);
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    opacity: 0.55;
+}
+
+.sqa-dock__refresh {
+    border: none;
+    background: transparent;
+    color: var(--b3-theme-on-surface);
+    cursor: pointer;
+    width: 22px;
+    height: 22px;
+    border-radius: 6px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    transition: opacity .15s ease, background-color .15s ease, color .15s ease;
+}
+
+.sqa-dock:hover .sqa-dock__refresh {
+    opacity: 0.55;
+}
+
+.sqa-dock__refresh:hover {
+    opacity: 1 !important;
+    background: var(--b3-list-hover);
+    color: var(--b3-theme-on-background);
+}
+
+.sqa-dock__refresh svg {
+    width: 13px;
+    height: 13px;
+}
+
+.sqa-dock__list {
+    flex: 1;
+    overflow: auto;
+    padding: 0 6px 4px;
+    scrollbar-width: thin;
+}
+
+.sqa-dock__list::-webkit-scrollbar {
+    width: 6px;
+}
+
+.sqa-dock__list::-webkit-scrollbar-thumb {
+    background: color-mix(in srgb, var(--b3-theme-on-surface) 22%, transparent);
+    border-radius: 999px;
+}
+
+.sqa-dock__empty {
+    margin: 8px var(--sqa-pad-x) 0;
+    padding: 18px 14px;
+    border-radius: 10px;
+    border: 1px dashed color-mix(in srgb, var(--b3-border-color) 80%, transparent);
+    background: color-mix(in srgb, var(--b3-theme-surface) 55%, transparent);
+    text-align: center;
+    color: var(--b3-theme-on-surface);
+}
+
+.sqa-dock__empty-icon {
+    width: 36px;
+    height: 36px;
+    margin: 0 auto 10px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #f5a524;
+    background: color-mix(in srgb, #f5a524 12%, var(--b3-theme-background));
+}
+
+.sqa-dock__empty-icon svg {
+    width: 18px;
+    height: 18px;
+}
+
+.sqa-dock__empty-title {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--b3-theme-on-background);
+    margin-bottom: 4px;
+}
+
+.sqa-dock__empty-hint {
+    font-size: 12px;
+    line-height: 1.55;
+    opacity: 0.62;
+}
+
+/* ===== 列表项（FlowUs 风格：emoji + 标题，轻 hover） ===== */
+.sqa-item {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 34px;
+    padding: 6px 10px;
+    margin: 1px 0;
+    border-radius: 8px;
+    cursor: pointer;
+    user-select: none;
+    color: var(--b3-theme-on-background);
+    transition: background-color .12s ease, transform .12s ease, opacity .12s ease;
+}
+
+.sqa-item:hover {
+    background-color: var(--b3-list-hover);
+}
+
+.sqa-item.is-active {
+    background-color: color-mix(in srgb, var(--b3-theme-primary) 12%, var(--b3-list-hover));
+}
+
+.sqa-item.is-active .sqa-item__title {
+    font-weight: 550;
+}
+
+.sqa-item.is-dragging {
+    opacity: 0.4;
+}
+
+.sqa-item.is-drag-over {
+    background-color: color-mix(in srgb, var(--b3-theme-primary) 16%, transparent);
+    box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--b3-theme-primary) 35%, transparent);
+}
+
+.sqa-item__icon {
+    width: 22px;
+    height: 22px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    font-size: 16px;
+    line-height: 1;
+    border-radius: 6px;
+}
+
+.sqa-item__icon svg {
+    width: 15px;
+    height: 15px;
+    opacity: 0.72;
+    color: var(--b3-theme-on-surface);
+}
+
+.sqa-item__title {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-size: 13.5px;
+    line-height: 1.35;
+    letter-spacing: 0.01em;
+}
+
+.sqa-item__remove {
+    position: absolute;
+    right: 6px;
+    top: 50%;
+    transform: translateY(-50%) scale(0.92);
+    width: 22px;
+    height: 22px;
+    border: none;
+    border-radius: 6px;
+    padding: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    opacity: 0;
+    pointer-events: none;
+    color: var(--b3-theme-on-surface);
+    background: color-mix(in srgb, var(--b3-theme-background) 88%, transparent);
+    transition: opacity .12s ease, background-color .12s ease, color .12s ease, transform .12s ease;
+}
+
+.sqa-item:hover .sqa-item__remove,
+.sqa-item:focus-within .sqa-item__remove {
+    opacity: 0.85;
+    pointer-events: auto;
+}
+
+.sqa-item__remove:hover {
+    opacity: 1 !important;
+    color: var(--b3-theme-error);
+    background: color-mix(in srgb, var(--b3-theme-error) 12%, var(--b3-theme-background));
+    transform: translateY(-50%) scale(1);
+}
+
+.sqa-item__remove svg {
+    width: 12px;
+    height: 12px;
+}
+
+.sqa-item:hover .sqa-item__title {
+    padding-right: 22px;
+}
+
+/* 兼容不支持 color-mix 的环境 */
+@supports not (background: color-mix(in srgb, #000 50%, #fff)) {
+    .sqa-pin-btn:hover {
+        background: var(--b3-theme-background-light);
+        border-color: var(--b3-theme-primary);
+    }
+    .sqa-pin-btn.is-active {
+        background: var(--b3-theme-background-light);
+        box-shadow: none;
+    }
+    .sqa-item.is-active {
+        background-color: var(--b3-list-background);
+    }
+    .sqa-dock__empty {
+        background: var(--b3-theme-surface, transparent);
+    }
+}
